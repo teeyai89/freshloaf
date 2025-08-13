@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Bread House - ขนมปังคุณภาพพรีเมี่ยม</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e3a5f;
+            background-color: #faf8f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f7e6a1;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f7e6a1;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f4e4bc" width="1200" height="600"/><circle fill="%23d4af37" cx="200" cy="150" r="50" opacity="0.3"/><circle fill="%238b4513" cx="800" cy="300" r="80" opacity="0.2"/><circle fill="%23f7e6a1" cx="1000" cy="100" r="60" opacity="0.4"/></svg>');
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #f7e6a1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #d4af37, #f7e6a1);
+            color: #1e3a5f;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3a5f;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: #faf8f5;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid #f4e4bc;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .buy-button {
+            background: #1e3a5f;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .buy-button:hover {
+            background: #2c5282;
+            transform: scale(1.05);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: linear-gradient(45deg, #f4e4bc, #faf8f5);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: #1e3a5f;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #f7e6a1;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            color: #1e3a5f;
+        }
+
+        .contact-info h3 {
+            color: #f7e6a1;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            background: #d4af37;
+            color: #1e3a5f;
+            padding: 1rem;
+            border-radius: 50%;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+            background: #f7e6a1;
+        }
+
+        /* Payment Section */
+        .payment {
+            padding: 4rem 0;
+            background: #f4e4bc;
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3a5f;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Shopping Cart */
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d4af37;
+            color: #1e3a5f;
+            padding: 1rem;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shopping Cart -->
+    <div class="cart" onclick="showCart()">🛒 <span id="cart-count">0</span></div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🥖 Artisan Bread House</div>
+            <ul class="nav-links">
+                <li><a href="#home">หน้าหลัก</a></li>
+                <li><a href="#products">สินค้า</a></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>ขนมปังแท้จากยุโรป</h1>
+            <p>สัมผัสรสชาติอันแท้จริงของขนมปังฝรั่งเศส อิตาลี และ Sourdough คุณภาพพรีเมี่ยม ทำสดใหม่ทุกวัน</p>
+            <a href="#products" class="cta-button">สั่งซื้อเลย</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">สินค้าแนะนำ</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>🥖 French Baguette</h3>
+                    <p>ขนมปังฝรั่งเศสแท้ หนังกรอบ ข้างในนุ่ม หอมเนยแท้</p>
+                    <div class="price">฿85</div>
+                    <button class="buy-button" onclick="addToCart('French Baguette', 85)">เพิ่มลงตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <h3>🍞 Sourdough Classic</h3>
+                    <p>ขนมปังเปรียวธรรมชาติ ย่อยง่าย ดีต่อสุขภาพ</p>
+                    <div class="price">฿120</div>
+                    <button class="buy-button" onclick="addToCart('Sourdough Classic', 120)">เพิ่มลงตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <h3>🥖 Italian Ciabatta</h3>
+                    <p>ขนมปังอิตาเลียน เนื้อนุ่มฟู รูพรุนสวย</p>
+                    <div class="price">฿95</div>
+                    <button class="buy-button" onclick="addToCart('Italian Ciabatta', 95)">เพิ่มลงตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <h3>🌾 Whole Wheat Health</h3>
+                    <p>ขนมปังโฮลวีท เสริมเส้นใย ดีต่อสุขภาพ</p>
+                    <div class="price">฿110</div>
+                    <button class="buy-button" onclick="addToCart('Whole Wheat Health', 110)">เพิ่มลงตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <h3>🥐 French Croissant</h3>
+                    <p>ครัวซอง์เนยแท้ ชั้นบางหลายชั้น กรอบนอกนุ่มใน</p>
+                    <div class="price">฿65</div>
+                    <button class="buy-button" onclick="addToCart('French Croissant', 65)">เพิ่มลงตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <h3>🍞 Multigrain Power</h3>
+                    <p>ขนมปังมัลติเกรน เต็มไปด้วยวิตามินและแร่ธาตุ</p>
+                    <div class="price">฿135</div>
+                    <button class="buy-button" onclick="addToCart('Multigrain Power', 135)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>เกี่ยวกับเรา</h2>
+                    <p>Artisan Bread House เป็นร้านขนมปังพรีเมี่ยมที่มุ่งมั่นในการนำเสนอขนมปังคุณภาพสูงสไตล์ยุโรปแท้</p>
+                    <p>เรายึดมั่นในการใช้วัตถุดิบคุณภาพ เทคนิคการทำแบบดั้งเดิม และความใส่ใจในทุกรายละเอียด</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <h4>🌾 วัตถุดิบคุณภาพ</h4>
+                            <p>แป้งนำเข้าจากยุโรป</p>
+                        </div>
+                        <div class="feature">
+                            <h4>👨‍🍳 เชฟมากประสบการณ์</h4>
+                            <p>ฝึกฝนจากฝรั่งเศส</p>
+                        </div>
+                        <div class="feature">
+                            <h4>🕐 ทำสดทุกวัน</h4>
+                            <p>อบใหม่ทุกเช้า</p>
+                        </div>
+                        <div class="feature">
+                            <h4>🏥 ปลอดภัย</h4>
+                            <p>มาตรฐาน HACCP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment">
+        <div class="container">
+            <h2 class="section-title" style="color: #1e3a5f;">วิธีการชำระเงิน</h2>
+            <div class="payment-methods">
+                <div class="payment-method">💳 บัตรเครดิต/เดบิต</div>
+                <div class="payment-method">🏦 โอนธนาคาร</div>
+                <div class="payment-method">📱 PromptPay</div>
+                <div class="payment-method">💰 เงินสด (รับที่ร้าน)</div>
+                <div class="payment-method">🚚 เก็บเงินปลายทาง</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">ติดต่อเรา</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3>ส่งข้อความถึงเรา</h3>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="name">ชื่อ-นามสกุล</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">อีเมล</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทร</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">ข้อความ</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">ส่งข้อความ</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>ข้อมูลการติดต่อ</h3>
+                    <div class="contact-item">
+                        📍 123/456 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110
+                    </div>
+                    <div class="contact-item">
+                        📞 Tel: 02-123-4567
+                    </div>
+                    <div class="contact-item">
+                        📱 Mobile: 081-234-5678
+                    </div>
+                    <div class="contact-item">
+                        ✉️ Email: hello@artisanbreadhouse.com
+                    </div>
+                    <div class="contact-item">
+                        🕒 เปิด: จันทร์-อาทิตย์ 6:00-20:00
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">FB</a>
+                        <a href="#" class="social-link">IG</a>
+                        <a href="#" class="social-link">LINE</a>
+                        <a href="#" class="social-link">📞</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Artisan Bread House. All rights reserved. | Made with ❤️ for bread lovers</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            // แสดง animation
+            const cartElement = document.querySelector('.cart');
+            cartElement.style.animation = 'bounce 0.5s';
+            setTimeout(() => {
+                cartElement.style.animation = '';
+            }, 500);
+            
+            alert(`เพิ่ม ${productName} ลงตะกร้าแล้ว!`);
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert('ตะกร้าว่างเปล่า');
+                return;
+            }
+            
+            let cartSummary = 'สินค้าในตะกร้า:\n\n';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                cartSummary += `${index + 1}. ${item.name} - ฿${item.price}\n`;
+                total += item.price;
+            });
+            
+            cartSummary += `\nรวมทั้งหมด: ฿${total}\n\nกดตกลงเพื่อสั่งซื้อ`;
+            
+            if (confirm(cartSummary)) {
+                processOrder();
+            }
+        }
+
+        function processOrder() {
+            const phone = '081-234-5678'; // เปลี่ยนเป็นเบอร์ของคุณ
+            let message = 'สวัสดีครับ ต้องการสั่งซื้อขนมปัง:\n\n';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - ฿${item.price}\n`;
+                total += item.price;
+            });
+            
+            message += `\nรวมทั้งหมด: ฿${total}`;
+            message += '\n\nรบกวนติดต่อกลับด้วยครับ';
+            
+            const encodedMessage = encodeURIComponent(message);
+            const lineUrl = `https://line.me/R/oaMessage/@yourbreadshop/?${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/66${phone.substring(1)}?text=${encodedMessage}`;
+            
+            // เปิด LINE หรือ WhatsApp
+            if (confirm('เลือกวิธีการสั่งซื้อ:\nกด OK = LINE, กด Cancel = WhatsApp')) {
+                window.open(lineUrl, '_blank');
+            } else {
+                window.open(whatsappUrl, '_blank');
+            }
+            
+            // เคลียร์ตะกร้า
+            cart = [];
+            cartCount = 0;
+            document.getElementById('cart-count').textContent = '0';
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const message = formData.get('message');
+            
+            const contactMessage = `ข้อความจากเว็บไซต์:\n\nชื่อ: ${name}\nอีเมล: ${email}\nเบอร์: ${phone}\n\nข้อความ:\n${message}`;
+            
+            const encodedMessage = encodeURIComponent(contactMessage);
+            const lineUrl = `https://line.me/R/oaMessage/@yourbreadshop/?${encodedMessage}`;
+            
+            alert('ขอบคุณสำหรับข้อความ เราจะติดต่อกลับเร็วที่สุด!');
+            window.open(lineUrl, '_blank');
+            
+            event.target.reset();
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 20%, 60%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                80% {
+                    transform: translateY(-5px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
